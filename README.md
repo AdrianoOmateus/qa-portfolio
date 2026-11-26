@@ -64,4 +64,4 @@ Na aba **Actions** do repositório, cada execução guarda:
 - `relatorio-api`: relatório HTML do Newman
 
 ## Contato
-[LinkedIn](https://www.linkedin.com/in/adriano-de-oliveira-mateus-35ab0368/) · adriano_mateus2018@outlook.com
+[LinkedIn](https://www.linkedin.com/in/adriano-mateus-qa/) · adriano_mateus2018@outlook.com
