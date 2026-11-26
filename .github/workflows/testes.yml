@@ -20,8 +20,6 @@ jobs:
           node-version: 22
       - name: Rodar testes Cypress
         uses: cypress-io/github-action@v6
-        with:
-          browser: chrome
       - name: Guardar vídeos e prints
         if: always()
         uses: actions/upload-artifact@v4
