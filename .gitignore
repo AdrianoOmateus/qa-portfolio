@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+reports/
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+test-results/
+playwright-report/
+.DS_Store

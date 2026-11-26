@@ -1,0 +1,22 @@
+{
+  "name": "qa-portfolio",
+  "version": "1.0.0",
+  "description": "Portfólio de QA: testes E2E (Cypress e Playwright), testes de API (Postman/Newman) e testes de performance (k6), com CI no GitHub Actions.",
+  "author": "Adriano de Oliveira Mateus",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test:cypress": "cypress run",
+    "cypress:open": "cypress open",
+    "test:playwright": "playwright test",
+    "test:api": "newman run api/serverest.postman_collection.json -e api/serverest.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/api/relatorio-api.html",
+    "test:k6:smoke": "k6 run performance/k6/quickpizza-smoke.js",
+    "test:k6:carga": "k6 run performance/k6/quickpizza-carga.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "cypress": "^13.16.0",
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

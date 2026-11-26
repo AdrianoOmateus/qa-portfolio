@@ -1,0 +1,84 @@
+name: Testes automatizados
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 11 * * 1' # toda segunda-feira, 08h (horário de Brasília)
+
+jobs:
+  e2e-cypress:
+    name: E2E - Cypress
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rodar testes Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+      - name: Guardar vídeos e prints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-cypress
+          path: |
+            cypress/videos
+            cypress/screenshots
+          if-no-files-found: ignore
+
+  e2e-playwright:
+    name: E2E - Playwright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependências
+        run: npm install
+      - name: Instalar navegador
+        run: npx playwright install --with-deps chromium
+      - name: Rodar testes Playwright
+        run: npx playwright test
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright
+          path: reports/playwright
+
+  api-newman:
+    name: API - Postman/Newman
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependências
+        run: npm install
+      - name: Rodar collection da API
+        run: npm run test:api
+      - name: Guardar relatório HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-api
+          path: reports/api
+
+  performance-k6:
+    name: Performance - k6 (smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Rodar teste de fumaça
+        uses: grafana/run-k6-action@v1
+        with:
+          path: performance/k6/quickpizza-smoke.js
