@@ -15,7 +15,15 @@ ${BADGE_CARRINHO}     css:.shopping_cart_badge
 
 *** Keywords ***
 Abrir o Sauce Demo
-    Open Browser    ${SAUCE_URL}    ${BROWSER}
+    # Desliga o gerenciador de senhas e o alerta de "senha vazada" do Chrome:
+    # o aviso aparece após o login com secret_sauce e trava os testes seguintes.
+    ${opcoes}=    Evaluate    selenium.webdriver.ChromeOptions()    modules=selenium.webdriver
+    Call Method    ${opcoes}    add_argument    --headless\=new
+    Call Method    ${opcoes}    add_argument    --no-sandbox
+    Call Method    ${opcoes}    add_argument    --disable-features\=PasswordLeakDetection,PasswordManagerOnboarding
+    ${prefs}=    Evaluate    {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False}
+    Call Method    ${opcoes}    add_experimental_option    prefs    ${prefs}
+    Open Browser    ${SAUCE_URL}    chrome    options=${opcoes}
     Set Window Size    1366    900
 
 Fechar o navegador
