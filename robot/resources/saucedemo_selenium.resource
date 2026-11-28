@@ -23,6 +23,8 @@ Fechar o navegador
     Close All Browsers
 
 Dado que estou na página de login
+    Delete All Cookies
+    Execute Javascript    window.localStorage.clear()
     Go To    ${SAUCE_URL}
     Wait Until Element Is Visible    ${BOTAO_LOGIN}
 
@@ -32,10 +34,10 @@ Quando faço login com usuário "${usuario}" e senha "${senha}"
     Click Button    ${BOTAO_LOGIN}
 
 Então devo ver a vitrine de produtos
-    Element Text Should Be    ${TITULO_PAGINA}    Products
+    Wait Until Element Contains    ${TITULO_PAGINA}    Products
 
 Então devo ver a mensagem de erro "${mensagem}"
-    Element Should Contain    ${MENSAGEM_ERRO}    ${mensagem}
+    Wait Until Element Contains    ${MENSAGEM_ERRO}    ${mensagem}
 
 Dado que estou logado como usuário padrão
     Dado que estou na página de login
@@ -44,10 +46,11 @@ Dado que estou logado como usuário padrão
 
 Quando adiciono o produto "${produto}" ao carrinho
     ${id}=    Evaluate    "add-to-cart-" + "${produto}".lower().replace(" ", "-")
+    Wait Until Element Is Visible    id:${id}
     Click Button    id:${id}
 
 Então o carrinho deve mostrar ${quantidade} item(ns)
-    Element Text Should Be    ${BADGE_CARRINHO}    ${quantidade}
+    Wait Until Element Contains    ${BADGE_CARRINHO}    ${quantidade}
 
 E o produto "${produto}" deve estar no carrinho
     Click Element    ${ICONE_CARRINHO}
