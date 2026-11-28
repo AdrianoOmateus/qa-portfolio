@@ -80,3 +80,85 @@ jobs:
         uses: grafana/run-k6-action@v1
         with:
           path: performance/k6/quickpizza-smoke.js
+
+  api-pytest:
+    name: API - Python/pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Subir ServeRest local
+        run: |
+          npx -y serverest@latest -p 3000 &
+          npx -y wait-on http://localhost:3000/usuarios --timeout 60000
+      - name: Instalar dependências
+        run: pip install -r python/requirements.txt
+      - name: Rodar testes de API
+        working-directory: python/api_tests
+        run: pytest --html=../../reports/pytest/api.html --self-contained-html
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-pytest-api
+          path: reports/pytest
+
+  ai-agent-eval:
+    name: IA - Avaliação do agente (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: pip install -r python/requirements.txt
+      - name: Portão de qualidade - agente v1 (produção)
+        working-directory: python/ai_agent_eval
+        run: pytest --agent v1 --html=../../reports/ai-eval/v1.html --self-contained-html
+      - name: Comparar v1 x v2 (nova versão)
+        if: always()
+        working-directory: python/ai_agent_eval
+        run: |
+          mkdir -p ../../reports/ai-eval
+          python compare_versions.py v1 v2 | tee ../../reports/ai-eval/comparativo-v1-v2.md
+          cat ../../reports/ai-eval/comparativo-v1-v2.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-avaliacao-ia
+          path: reports/ai-eval
+
+  robot-framework:
+    name: Robot Framework - UI (Selenium e Browser) e API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Subir ServeRest local
+        run: |
+          npx -y serverest@latest -p 3000 &
+          npx -y wait-on http://localhost:3000/usuarios --timeout 60000
+      - name: Instalar Robot Framework e bibliotecas
+        run: |
+          pip install -r robot/requirements.txt
+          rfbrowser init chromium
+      - name: Rodar suítes Robot
+        run: robot --outputdir reports/robot robot/tests
+      - name: Guardar relatório e log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-robot
+          path: reports/robot

@@ -6,3 +6,8 @@ cypress/downloads/
 test-results/
 playwright-report/
 .DS_Store
+__pycache__/
+.pytest_cache/
+log.html
+output.xml
+report.html
