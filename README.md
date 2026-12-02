@@ -108,5 +108,16 @@ Na aba **Actions** do repositório, cada execução guarda:
 - `relatorio-avaliacao-ia`: relatório do portão de qualidade e comparativo v1 × v2
 - `relatorio-robot`: report e log do Robot Framework
 
+## Como este projeto foi construído
+Usei IA generativa (Claude) como assistente de engenharia, do mesmo jeito que faço no dia a dia: para acelerar a escrita de código, configurações e documentação. Por isso o Claude aparece entre os contribuidores.
+
+As decisões de qualidade são minhas:
+- a estratégia de testes, a escolha das ferramentas e a pirâmide de cobertura;
+- os cenários, os casos de borda e os critérios de aceite de cada suíte;
+- as métricas e o portão de qualidade da avaliação do agente de IA;
+- a revisão de cada teste, a execução no pipeline e a análise das falhas, como o alerta de senha do Chrome que travava o Robot Framework no CI.
+
+Usar IA com critério, validando o que ela produz, é exatamente o que a avaliação de agentes deste repositório testa.
+
 ## Contato
 [LinkedIn](https://www.linkedin.com/in/adriano-mateus-qa/) · adriano_mateus2018@outlook.com
